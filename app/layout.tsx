@@ -26,7 +26,7 @@ const personId = siteUrl ? siteUrl + "/#person" : undefined;
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Person", ...(personId ? { "@id": personId, url: siteUrl } : {}), name: "Mohammad Yasin", email: "mailto:mohammad.yasin.dev@gmail.com", jobTitle: "Full-stack Web Developer", address: { "@type": "PostalAddress", addressLocality: "Dohar", addressRegion: "Dhaka", addressCountry: "BD" }, sameAs: ["https://github.com/mdyasin-mollah", "https://nextit-bd.web.app/", "https://saeed-it.web.app/"] },
+    { "@type": "Person", ...(personId ? { "@id": personId, url: siteUrl } : {}), name: "Mohammad Yasin", email: "mailto:mohammad.yasin.dev@gmail.com", jobTitle: "Full-stack Web Developer", address: { "@type": "PostalAddress", addressLocality: "Dohar", addressRegion: "Dhaka", addressCountry: "BD" }, sameAs: ["https://github.com/mdyasin-mollah"] },
     { "@type": "ProfessionalService", ...(siteUrl ? { "@id": siteUrl + "/#service" } : {}), name: "NEXT IT BD", url: "https://nextit-bd.web.app/", ...(personId ? { founder: { "@id": personId } } : {}), email: "mohammad.yasin.dev@gmail.com", areaServed: ["Bangladesh", "United States", "United Kingdom", "Europe", "Australia"], serviceType: ["Custom Website Development", "Business Website Development", "E-commerce Development", "Web Application Development", "Website Maintenance", "SEO"] }
   ]
 };
