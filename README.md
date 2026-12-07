@@ -1,33 +1,41 @@
-# Mohammad Yasin — Portfolio
+# Mohammad Yasin — Client-ready Portfolio
 
-Dark futuristic personal portfolio built with Next.js App Router, TypeScript, Tailwind CSS v4, GSAP, Lenis, and Lucide React.
+Bilingual English / বাংলা freelance portfolio built with Next.js App Router, TypeScript, Tailwind CSS v4, GSAP and Lenis.
 
 ## Run locally
 ```bash
-npm install
+npm ci
 npm run dev
 ```
-Open http://localhost:3000.
 
-## Included
-- Responsive animated hero with typing effect and orbiting stack chips
-- GSAP entrance animations and Lenis smooth scrolling
-- Interactive terminal commands: help, about, skills, projects, ventures, fun-facts, contact, clear
-- About, projects, ventures timeline, interests, contact CTA
-- SEO metadata and reduced-motion CSS support
+## Features
+- Responsive portfolio using the existing portrait at `public/assets/images/yasin1.png`
+- English / Bangla interface and system-preference light/dark theme (manual choice is saved locally)
+- Services, project overview, process, quote-based packages, About and contact sections
+- Validated inquiry endpoint with honeypot, same-origin check and Resend email delivery
+- Metadata, Open Graph, Twitter card, sitemap, robots and Person / ProfessionalService JSON-LD
+- Existing GSAP / Lenis experience retained; reduced-motion preference respected in CSS and motion component
 
-## Add your own photos
-Put images in `public/assets/images/`, for example `yasin1.png`, `yasin2.png`, `yasin3.png`. Reference them in the app using `/assets/images/yasin1.png`. No personal photos are included yet.
+## Contact form configuration
+Copy `.env.example` to `.env.local` locally, or set the variables in your hosting provider:
+- `RESEND_API_KEY`: server-side Resend API key (never expose or commit it)
+- `CONTACT_TO_EMAIL`: destination inbox
+- `CONTACT_FROM_EMAIL`: sender address on a domain verified in Resend
+- `NEXT_PUBLIC_SITE_URL`: actual production URL
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`: full country code + phone digits only
 
-## Before launch
-- Add your real public email address to the contact links.
-- Verify project URLs and descriptions.
-- Add your portrait images in `public/assets/images/`.
-- Run `npm run build` and deploy to a Next.js host such as Vercel.
+## Before production launch
+- Add a WhatsApp number to enable the WhatsApp link.
+- Add authentic desktop and mobile screenshots and confirmed GitHub / live demo URLs for EliteGadgets, Bangla Boi Showroom, Discover Bangladesh and 3D Bangladesh Heritage.
+- Add confirmed project-specific case study facts (role, challenge, features, stack and outcome).
+- Confirm the public demo URLs and set the actual canonical production domain.
+- Configure Resend and verify the sender domain; without the API key the form displays a clear configuration error and direct email remains available.
 
-## Structure
-```
-app/                 # App Router pages, layout, global styles
-components/           # Interactive terminal and smooth scrolling
-public/assets/images/ # Add yasin1.png, yasin2.png, etc.
+No testimonials, client logos, project counts, prices or performance scores are fabricated.
+
+## Quality checks
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
 ```
